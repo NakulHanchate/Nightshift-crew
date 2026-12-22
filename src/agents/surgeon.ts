@@ -1,5 +1,4 @@
-import fs from "node:fs/promises";
-import path from "node:path";
+import { saveAgentCheckpoint, appendAgentLog } from "./io";
 
 export interface FixRequest {
   issueId: string;
@@ -50,20 +49,11 @@ await this.log({ message: "Surgeon: fix complete", issueId: request.issueId, tim
 
 return result;
   }
-
-  private async saveCheckpoint(step: string, data: any): Promise<void> {
-const checkpoint = {
-  lastStep: step,
-  data,
-  timestamp: new Date().toISOString()
-};
-await fs.mkdir(path.dirname(this.checkpointPath), { recursive: true });
-await fs.writeFile(this.checkpointPath, JSON.stringify(checkpoint, null, 2));
+  private async saveCheckpoint(step: string, data: unknown): Promise<void> {
+    return saveAgentCheckpoint(this.checkpointPath, step, data);
   }
 
-  private async log(entry: any): Promise<void> {
-const line = JSON.stringify({ timestamp: new Date().toISOString(), ...entry }) + "\n";
-await fs.mkdir(path.dirname(this.logPath), { recursive: true });
-await fs.appendFile(this.logPath, line);
+  private async log(entry: Record<string, unknown>): Promise<void> {
+    return appendAgentLog(this.logPath, entry);
   }
 }
