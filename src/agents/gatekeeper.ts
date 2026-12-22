@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { execSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 
 export interface VerificationResult {
   branch: string;
@@ -15,82 +15,83 @@ export class GatekeeperAgent {
   private logPath: string;
 
   constructor(checkpointPath = "./state/checkpoint.json", logPath = "./runs/night-shift.jsonl") {
-this.checkpointPath = checkpointPath;
-this.logPath = logPath;
+    this.checkpointPath = checkpointPath;
+    this.logPath = logPath;
   }
 
   async verify(branch: string, maxRetries = 2): Promise<VerificationResult> {
-const timestamp = new Date().toISOString();
-await this.log({ message: "Gatekeeper: starting verification", branch, timestamp });
+    const timestamp = new Date().toISOString();
+    await this.log({ message: "Gatekeeper: starting verification", branch, timestamp });
 
-// Simulate tests and SonarQube checks
-// In production: run tests (npm test) and SonarQube quality gate
-const maxAttempts = Math.max(1, maxRetries + 1);
-let attempts = 0;
-let testsPassed = true;
-let sonarPassed = true;
+    const binDir = path.dirname(process.execPath);
+    const npmBin = path.join(binDir, process.platform === "win32" ? "npm.cmd" : "npm");
+    const npxBin = path.join(binDir, process.platform === "win32" ? "npx.cmd" : "npx");
 
-for (let i = 1; i <= maxAttempts; i++) {
-attempts = i;
-const testStatus = execSync("npm test", { stdio: "pipe" });
-if (testStatus.status !== 0) {
-testsPassed = false;
-break;
-}
-const sonarStatus = execSync("npx sonar-scanner", { stdio: "pipe" });
-if (sonarStatus.status !== 0) {
-sonarPassed = false;
-break;
-}
-break;
-}
+    const maxAttempts = Math.max(1, maxRetries + 1);
+    let attempts = 0;
+    let testsPassed = false;
+    let sonarPassed = false;
 
-const passed = testsPassed && sonarPassed;
-if (!passed) {
-// Rollback the branch
-await this.rollback(branch);
-const result: VerificationResult = {
-  branch,
-  testsPassed,
-  sonarPassed,
-  attempts,
-  status: "rolledback"
-};
-await this.saveCheckpoint("gatekeeper", result);
-await this.log({ message: "Gatekeeper: verification failed, branch rolled back", branch, attempts, timestamp });
-return result;
-}
+    for (let i = 1; i <= maxAttempts; i++) {
+      attempts = i;
+      const testStatus = spawnSync(npmBin, ["test"], { stdio: "pipe" });
+      testsPassed = testStatus.status === 0;
+      if (!testsPassed) {
+        continue;
+      }
 
-const result: VerificationResult = {
-  branch,
-  testsPassed,
-  sonarPassed,
-  attempts,
-  status: "passed"
-};
+      const sonarStatus = spawnSync(npxBin, ["sonar-scanner"], { stdio: "pipe" });
+      sonarPassed = sonarStatus.status === 0;
+      if (sonarPassed) {
+        break;
+      }
+    }
 
-await this.saveCheckpoint("gatekeeper", result);
-await this.log({ message: "Gatekeeper: verification passed", branch, attempts, timestamp });
-return result;
+    const passed = testsPassed && sonarPassed;
+    if (!passed) {
+      await this.rollback(branch);
+      const result: VerificationResult = {
+        branch,
+        testsPassed,
+        sonarPassed,
+        attempts,
+        status: "rolledback",
+      };
+      await this.saveCheckpoint("gatekeeper", result);
+      await this.log({ message: "Gatekeeper: verification failed, branch rolled back", branch, attempts, timestamp });
+      return result;
+    }
+
+    const result: VerificationResult = {
+      branch,
+      testsPassed,
+      sonarPassed,
+      attempts,
+      status: "passed",
+    };
+
+    await this.saveCheckpoint("gatekeeper", result);
+    await this.log({ message: "Gatekeeper: verification passed", branch, attempts, timestamp });
+    return result;
   }
 
   private async rollback(branch: string): Promise<void> {
-await this.log({ message: `Gatekeeper: rolling back ${branch}` });
+    await this.log({ message: `Gatekeeper: rolling back ${branch}` });
   }
 
-  private async saveCheckpoint(step: string, data: any): Promise<void> {
-const checkpoint = {
-  lastStep: step,
-  data,
-  timestamp: new Date().toISOString()
-};
-await fs.mkdir(path.dirname(this.checkpointPath), { recursive: true });
-await fs.writeFile(this.checkpointPath, JSON.stringify(checkpoint, null, 2));
+  private async saveCheckpoint(step: string, data: unknown): Promise<void> {
+    const checkpoint = {
+      lastStep: step,
+      data,
+      timestamp: new Date().toISOString(),
+    };
+    await fs.mkdir(path.dirname(this.checkpointPath), { recursive: true });
+    await fs.writeFile(this.checkpointPath, JSON.stringify(checkpoint, null, 2));
   }
 
-  private async log(entry: any): Promise<void> {
-const line = JSON.stringify({ timestamp: new Date().toISOString(), ...entry }) + "\n";
-await fs.mkdir(path.dirname(this.logPath), { recursive: true });
-await fs.appendFile(this.logPath, line);
+  private async log(entry: Record<string, unknown>): Promise<void> {
+    const line = JSON.stringify({ timestamp: new Date().toISOString(), ...entry }) + "\n";
+    await fs.mkdir(path.dirname(this.logPath), { recursive: true });
+    await fs.appendFile(this.logPath, line);
   }
 }
