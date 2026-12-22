@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/nightshift-crew.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/nightshift-crew.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "nightshift-crew-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightshift-crew-framework",
+            "role": "baseline",
+            "workflowId": "nightshift-crew-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/nightshift-crew-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "nightshift-crew-framework-nightshift-crew-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "nightshift-crew-framework",
+        "optimizer": "workflow",
+        "workflowId": "nightshift-crew-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/nightshift-crew-framework-nightshift-crew-workflow-workflow-eval.json"
+  ]
+}
