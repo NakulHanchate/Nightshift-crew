@@ -41,8 +41,8 @@ export function readShiftLog(): ShiftRunEntry[] {
     .map((line) => JSON.parse(line) as ShiftRunEntry);
 }
 
-function escapeHtml(text: string): string {
-  return text
+function escapeHtml(text: unknown): string {
+  return String(text ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -70,7 +70,7 @@ export function generateMorningReport(): string {
         <td>${escapeHtml(e.timestamp)}</td>
         <td><strong>${escapeHtml(e.agent)}</strong></td>
         <td>${escapeHtml(e.step)}</td>
-        <td><span style="color:${badgeColor};font-weight:600;">${escapeHtml(e.status.toUpperCase())}</span></td>
+        <td><span style="color:${badgeColor};font-weight:600;">${escapeHtml(e.status?.toUpperCase() ?? "INFO")}</span></td>
         <td>${escapeHtml(e.summary)}</td>
       </tr>`;
     })

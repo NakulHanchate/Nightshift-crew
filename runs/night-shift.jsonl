@@ -1,0 +1,154 @@
+{"timestamp":"2026-12-22T21:00:57.518Z","agent":"nightguard","event":"shift_started_or_resumed","cycle":1,"lastStep":"init"}
+{"timestamp":"2026-12-22T21:00:57.522Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T21:00:57.522Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T21:00:57.522Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-1"}
+{"timestamp":"2026-12-22T21:00:57.766Z","message":"Gatekeeper: rolling back nightguard/cycle-1"}
+{"timestamp":"2026-12-22T21:00:57.522Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-1","attempts":2}
+{"timestamp":"2026-12-22T21:03:49.164Z","agent":"nightguard","event":"shift_started_or_resumed","cycle":1,"lastStep":"gatekeeper"}
+{"timestamp":"2026-12-22T21:04:45.650Z","agent":"nightguard","event":"shift_started_or_resumed","cycle":1,"lastStep":"gatekeeper"}
+{"timestamp":"2026-12-22T21:04:45.651Z","agent":"handover","event":"cycle_complete","cycle":1}
+{"timestamp":"2026-12-22T21:19:45.656Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T21:19:45.656Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T21:19:45.663Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-2"}
+{"timestamp":"2026-12-22T21:19:45.957Z","message":"Gatekeeper: rolling back nightguard/cycle-2"}
+{"timestamp":"2026-12-22T21:19:45.663Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-2","attempts":2}
+{"timestamp":"2026-12-22T21:19:45.959Z","agent":"handover","event":"cycle_complete","cycle":2}
+{"timestamp":"2026-12-22T21:34:45.959Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T21:34:45.959Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T21:34:45.965Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-3"}
+{"timestamp":"2026-12-22T21:34:46.247Z","message":"Gatekeeper: rolling back nightguard/cycle-3"}
+{"timestamp":"2026-12-22T21:34:45.965Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-3","attempts":2}
+{"timestamp":"2026-12-22T21:34:46.248Z","agent":"handover","event":"cycle_complete","cycle":3}
+{"timestamp":"2026-12-22T21:49:46.251Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T21:49:46.251Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T21:49:46.259Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-4"}
+{"timestamp":"2026-12-22T21:49:46.525Z","message":"Gatekeeper: rolling back nightguard/cycle-4"}
+{"timestamp":"2026-12-22T21:49:46.259Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-4","attempts":2}
+{"timestamp":"2026-12-22T21:49:46.526Z","agent":"handover","event":"cycle_complete","cycle":4}
+{"timestamp":"2026-12-22T22:04:46.528Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T22:04:46.528Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T22:04:46.534Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-5"}
+{"timestamp":"2026-12-22T22:04:46.809Z","message":"Gatekeeper: rolling back nightguard/cycle-5"}
+{"timestamp":"2026-12-22T22:04:46.534Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-5","attempts":2}
+{"timestamp":"2026-12-22T22:04:46.810Z","agent":"handover","event":"cycle_complete","cycle":5}
+{"timestamp":"2026-12-22T22:19:46.811Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T22:19:46.811Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T22:19:46.816Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-6"}
+{"timestamp":"2026-12-22T22:19:47.090Z","message":"Gatekeeper: rolling back nightguard/cycle-6"}
+{"timestamp":"2026-12-22T22:19:46.816Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-6","attempts":2}
+{"timestamp":"2026-12-22T22:19:47.092Z","agent":"handover","event":"cycle_complete","cycle":6}
+{"timestamp":"2026-12-22T22:34:47.093Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T22:34:47.093Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T22:34:47.098Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-7"}
+{"timestamp":"2026-12-22T22:34:47.380Z","message":"Gatekeeper: rolling back nightguard/cycle-7"}
+{"timestamp":"2026-12-22T22:34:47.098Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-7","attempts":2}
+{"timestamp":"2026-12-22T22:34:47.381Z","agent":"handover","event":"cycle_complete","cycle":7}
+{"timestamp":"2026-12-22T22:49:47.382Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T22:49:47.382Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T22:49:47.389Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-8"}
+{"timestamp":"2026-12-22T22:49:47.661Z","message":"Gatekeeper: rolling back nightguard/cycle-8"}
+{"timestamp":"2026-12-22T22:49:47.389Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-8","attempts":2}
+{"timestamp":"2026-12-22T22:49:47.662Z","agent":"handover","event":"cycle_complete","cycle":8}
+{"timestamp":"2026-12-22T23:04:47.663Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T23:04:47.663Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T23:04:47.667Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-9"}
+{"timestamp":"2026-12-22T23:04:47.950Z","message":"Gatekeeper: rolling back nightguard/cycle-9"}
+{"timestamp":"2026-12-22T23:04:47.667Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-9","attempts":2}
+{"timestamp":"2026-12-22T23:04:47.951Z","agent":"handover","event":"cycle_complete","cycle":9}
+{"timestamp":"2026-12-22T23:19:47.952Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T23:19:47.952Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T23:19:47.957Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-10"}
+{"timestamp":"2026-12-22T23:19:48.231Z","message":"Gatekeeper: rolling back nightguard/cycle-10"}
+{"timestamp":"2026-12-22T23:19:47.957Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-10","attempts":2}
+{"timestamp":"2026-12-22T23:19:48.232Z","agent":"handover","event":"cycle_complete","cycle":10}
+{"timestamp":"2026-12-22T23:34:48.231Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T23:34:48.231Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T23:34:48.237Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-11"}
+{"timestamp":"2026-12-22T23:34:48.508Z","message":"Gatekeeper: rolling back nightguard/cycle-11"}
+{"timestamp":"2026-12-22T23:34:48.237Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-11","attempts":2}
+{"timestamp":"2026-12-22T23:34:48.509Z","agent":"handover","event":"cycle_complete","cycle":11}
+{"timestamp":"2026-12-22T23:49:48.509Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-22T23:49:48.509Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-22T23:49:48.514Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-12"}
+{"timestamp":"2026-12-22T23:49:48.795Z","message":"Gatekeeper: rolling back nightguard/cycle-12"}
+{"timestamp":"2026-12-22T23:49:48.514Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-12","attempts":2}
+{"timestamp":"2026-12-22T23:49:48.796Z","agent":"handover","event":"cycle_complete","cycle":12}
+{"timestamp":"2026-12-23T00:04:48.799Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T00:04:48.799Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T00:04:48.805Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-13"}
+{"timestamp":"2026-12-23T00:04:49.086Z","message":"Gatekeeper: rolling back nightguard/cycle-13"}
+{"timestamp":"2026-12-23T00:04:48.805Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-13","attempts":2}
+{"timestamp":"2026-12-23T00:04:49.087Z","agent":"handover","event":"cycle_complete","cycle":13}
+{"timestamp":"2026-12-23T00:19:49.088Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T00:19:49.088Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T00:19:49.093Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-14"}
+{"timestamp":"2026-12-23T00:19:49.381Z","message":"Gatekeeper: rolling back nightguard/cycle-14"}
+{"timestamp":"2026-12-23T00:19:49.093Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-14","attempts":2}
+{"timestamp":"2026-12-23T00:19:49.382Z","agent":"handover","event":"cycle_complete","cycle":14}
+{"timestamp":"2026-12-23T00:34:49.384Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T00:34:49.384Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T00:34:49.389Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-15"}
+{"timestamp":"2026-12-23T00:34:49.687Z","message":"Gatekeeper: rolling back nightguard/cycle-15"}
+{"timestamp":"2026-12-23T00:34:49.389Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-15","attempts":2}
+{"timestamp":"2026-12-23T00:34:49.688Z","agent":"handover","event":"cycle_complete","cycle":15}
+{"timestamp":"2026-12-23T00:49:49.689Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T00:49:49.689Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T00:49:49.694Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-16"}
+{"timestamp":"2026-12-23T00:49:49.964Z","message":"Gatekeeper: rolling back nightguard/cycle-16"}
+{"timestamp":"2026-12-23T00:49:49.694Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-16","attempts":2}
+{"timestamp":"2026-12-23T00:49:49.965Z","agent":"handover","event":"cycle_complete","cycle":16}
+{"timestamp":"2026-12-23T01:04:49.966Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T01:04:49.966Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T01:04:49.970Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-17"}
+{"timestamp":"2026-12-23T01:04:50.240Z","message":"Gatekeeper: rolling back nightguard/cycle-17"}
+{"timestamp":"2026-12-23T01:04:49.970Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-17","attempts":2}
+{"timestamp":"2026-12-23T01:04:50.242Z","agent":"handover","event":"cycle_complete","cycle":17}
+{"timestamp":"2026-12-23T01:19:50.242Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T01:19:50.242Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T01:19:50.247Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-18"}
+{"timestamp":"2026-12-23T01:19:50.527Z","message":"Gatekeeper: rolling back nightguard/cycle-18"}
+{"timestamp":"2026-12-23T01:19:50.247Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-18","attempts":2}
+{"timestamp":"2026-12-23T01:19:50.529Z","agent":"handover","event":"cycle_complete","cycle":18}
+{"timestamp":"2026-12-23T01:34:50.530Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T01:34:50.530Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T01:34:50.537Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-19"}
+{"timestamp":"2026-12-23T01:34:50.822Z","message":"Gatekeeper: rolling back nightguard/cycle-19"}
+{"timestamp":"2026-12-23T01:34:50.537Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-19","attempts":2}
+{"timestamp":"2026-12-23T01:34:50.823Z","agent":"handover","event":"cycle_complete","cycle":19}
+{"timestamp":"2026-12-23T01:49:50.825Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T01:49:50.825Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T01:49:50.831Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-20"}
+{"timestamp":"2026-12-23T01:49:51.094Z","message":"Gatekeeper: rolling back nightguard/cycle-20"}
+{"timestamp":"2026-12-23T01:49:50.831Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-20","attempts":2}
+{"timestamp":"2026-12-23T01:49:51.095Z","agent":"handover","event":"cycle_complete","cycle":20}
+{"timestamp":"2026-12-23T02:04:51.096Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T02:04:51.096Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T02:04:51.100Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-21"}
+{"timestamp":"2026-12-23T02:04:51.395Z","message":"Gatekeeper: rolling back nightguard/cycle-21"}
+{"timestamp":"2026-12-23T02:04:51.100Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-21","attempts":2}
+{"timestamp":"2026-12-23T02:04:51.397Z","agent":"handover","event":"cycle_complete","cycle":21}
+{"timestamp":"2026-12-23T02:19:51.398Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T02:19:51.398Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T02:19:51.404Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-22"}
+{"timestamp":"2026-12-23T02:19:51.685Z","message":"Gatekeeper: rolling back nightguard/cycle-22"}
+{"timestamp":"2026-12-23T02:19:51.404Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-22","attempts":2}
+{"timestamp":"2026-12-23T02:19:51.686Z","agent":"handover","event":"cycle_complete","cycle":22}
+{"timestamp":"2026-12-23T02:34:51.687Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T02:34:51.687Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T02:34:51.692Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-23"}
+{"timestamp":"2026-12-23T02:34:51.966Z","message":"Gatekeeper: rolling back nightguard/cycle-23"}
+{"timestamp":"2026-12-23T02:34:51.692Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-23","attempts":2}
+{"timestamp":"2026-12-23T02:34:51.967Z","agent":"handover","event":"cycle_complete","cycle":23}
+{"timestamp":"2026-12-23T02:49:51.969Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T02:49:51.969Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T02:49:51.974Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-24"}
+{"timestamp":"2026-12-23T02:49:52.239Z","message":"Gatekeeper: rolling back nightguard/cycle-24"}
+{"timestamp":"2026-12-23T02:49:51.974Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-24","attempts":2}
+{"timestamp":"2026-12-23T02:49:52.241Z","agent":"handover","event":"cycle_complete","cycle":24}
+{"timestamp":"2026-12-23T03:04:52.240Z","message":"Scout: starting scan","targetRepoPath":"."}
+{"timestamp":"2026-12-23T03:04:52.240Z","message":"Scout: scan complete","issuesCount":3}
+{"timestamp":"2026-12-23T03:04:52.245Z","message":"Gatekeeper: starting verification","branch":"nightguard/cycle-25"}
+{"timestamp":"2026-12-23T03:04:52.516Z","message":"Gatekeeper: rolling back nightguard/cycle-25"}
+{"timestamp":"2026-12-23T03:04:52.245Z","message":"Gatekeeper: verification failed, branch rolled back","branch":"nightguard/cycle-25","attempts":2}
+{"timestamp":"2026-12-23T03:04:52.517Z","agent":"handover","event":"cycle_complete","cycle":25}
+{"timestamp":"2026-12-23T03:05:57.523Z","agent":"nightguard","event":"shift_complete","totalCycles":25}
